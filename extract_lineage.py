@@ -59,6 +59,10 @@ def run_site(site: dict, api_key: str) -> None:
 
     write_csv(all_lineage_rows, os.path.join(output_folder, "lineage.csv"), LINEAGE_FIELDS)
 
+    if site["lineage_only"]:
+        log.info("lineage_only=true — skipping classification")
+        return
+
     # Phase 2 — classification (uses full rows including calculated fields)
     classification_rows = []
     for wb_id, rows in workbook_rows_map.items():
