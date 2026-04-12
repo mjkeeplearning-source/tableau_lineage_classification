@@ -21,5 +21,6 @@ def active_sites(config: dict) -> list[dict]:
                 "site_id": site.get("site_id", ""),
                 "token_name": site["token_name"],
                 "token_value": site["token_value"],
+                "lineage_only": env.get("lineage_only", False),
             })
     return result
