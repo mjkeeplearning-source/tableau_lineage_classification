@@ -1,0 +1,21 @@
+anthropic_key: sk-ant-xxxx
+
+active_environments:
+  - prod
+
+environments:
+  - name: prod
+    server: https://tableau.company.com
+    sites:
+      - site_id: ""
+        token_name: my-token
+        token_value: xxxx
+      - site_id: sales
+        token_name: my-token
+        token_value: xxxx
+  - name: dev
+    server: https://tableau-dev.company.com
+    sites:
+      - site_id: ""
+        token_name: dev-token
+        token_value: xxxx
