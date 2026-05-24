@@ -16,18 +16,27 @@ Extracts full data lineage for all published Tableau workbooks across multiple e
 
 ```
 extract_lineage.py   ← CLI entry point (config-driven, reads config.yaml)
+deploy_gate.py       ← Deployment gate CLI (DEV→PROD with PII/overlap checks) [planned]
 tableau.py           ← Tableau auth + GraphQL lineage query
 classifier.py        ← Claude API: formula extraction + classification
 writer.py            ← CSV writing + output folder resolution
+config.py            ← Config loading + env/site resolution
+inventory.py         ← PROD inventory load, gate checks, update [planned]
+deployer.py          ← TSC workbook download + publish [planned]
 prompts/
   classifier_system.txt  ← Claude system prompt (edit here to tune classification behaviour)
 tests/
   test_writer.py
   test_classifier.py
+  test_config_deploy.py  ← [planned]
+  test_tableau_deploy.py ← [planned]
+  test_inventory.py      ← [planned]
+  test_deployer.py       ← [planned]
+  test_deploy_gate.py    ← [planned]
 docs/
   superpowers/
-    specs/           ← design spec
-    plans/           ← implementation plan
+    specs/           ← design specs
+    plans/           ← implementation plans
 ```
 
 ## Output Structure
@@ -72,6 +81,12 @@ docs/
 | 12. Token cost optimisation | **DONE** | `build_prompt()` drops `Database types` entirely; strips Tableau extract artefacts (`Extract`, `hyper`) from `Schemas`/`Tables` before sending to Claude — raw JSON audit trail unchanged |
 
 To re-run against Tableau Server, ensure `config.yaml` has valid credentials and run `uv run python extract_lineage.py`.
+
+## Implementation Tracking
+
+| Plan | Title | Status | File |
+|------|-------|--------|------|
+| 1 | Deployment Gate Implementation Plan | 🔄 ACTIVE | `docs/superpowers/plans/2026-05-24-deployment-gate.md` |
 
 ## Commands
 
