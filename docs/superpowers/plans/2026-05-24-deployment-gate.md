@@ -1,6 +1,8 @@
 # Deployment Gate Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+> **Execution approach:** Subagent-Driven (chosen). Implementation deferred — start by invoking `superpowers:subagent-driven-development` in a new session.
 
 **Goal:** Build a single CLI command that gates Tableau workbook deployments from DEV to PROD — rejecting on PII/regulatory classification or duplicate table lineage — then performs the actual TSC download/publish and updates the PROD inventory.
 
